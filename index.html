@@ -5,1219 +5,321 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RKWEB | Cloud, DevOps and Engineering Consulting</title>
 <meta name="description" content="RKWEB helps businesses build reliable cloud infrastructure, automate operations and train engineering teams.">
-
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  color-scheme:light;
-  --bg:#fff;
-  --alt:#f3f5f8;
-  --ink:#0b1f3a;
-  --mute:#52627a;
-  --line:#dbe1ea;
-  --blue:#2459e0;
-  --navy:#0b1f3a
-}
-
-@media(prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --bg:#081529;
-    --alt:#0d1d36;
-    --ink:#eef3fb;
-    --mute:#a3b2c9;
-    --line:#213654;
-    --blue:#7da2ff;
-    --navy:#112648
-  }
-}
-
+:root{color-scheme:light;--bg:#fff;--alt:#f3f5f8;--ink:#0b1f3a;--mute:#52627a;--line:#dbe1ea;--blue:#2459e0;--navy:#0b1f3a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#081529;--alt:#0d1d36;--ink:#eef3fb;--mute:#a3b2c9;--line:#213654;--blue:#7da2ff;--navy:#112648}}
 *{box-sizing:border-box;margin:0}
-
-body{
-  font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;
-  background:var(--bg);
-  color:var(--ink)
-}
-
+body{font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:inherit}
-
-.w{
-  width:min(1120px,100% - 40px);
-  margin:auto
-}
-
-header{
-  position:sticky;
-  top:0;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
-  z-index:2
-}
-
-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 26px;
-  align-items:center;
-  padding:14px 0
-}
-
-nav a{
-  text-decoration:none;
-  font-size:15px;
-  color:var(--mute);
-  transition:color .2s
-}
-
-nav a:hover{color:var(--blue)}
-
-nav a[aria-current]{
-  color:var(--ink);
-  font-weight:700
-}
-
-nav .logo{
-  margin-right:auto;
-  font-size:20px;
-  font-weight:700;
-  color:var(--ink);
-  letter-spacing:.04em
-}
-
-h1,h2,h3{
-  line-height:1.12;
-  letter-spacing:-.02em;
-  text-wrap:balance
-}
-
+.w{width:min(1120px,100% - 40px);margin:auto}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:14px 0}
+nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+nav .logo{margin-right:auto;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(38px,6vw,66px)}
-
-h2{
-  font-size:clamp(28px,3.6vw,40px);
-  margin-bottom:28px
-}
-
-h3{
-  font-size:21px;
-  margin-bottom:8px
-}
-
-p{
-  color:var(--mute);
-  max-width:65ch
-}
-
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:28px}
+h3{font-size:21px;margin-bottom:8px}
+p{color:var(--mute);max-width:65ch}
 section{padding:80px 0}
-
 .alt{background:var(--alt)}
-
-.hero{
-  display:grid;
-  grid-template-columns:1.15fr 1fr;
-  gap:48px;
-  align-items:center
-}
-
-.hero p{
-  margin:22px 0 30px;
-  font-size:19px
-}
-
-.btn{
-  display:inline-block;
-  padding:12px 22px;
-  border-radius:6px;
-  border:1px solid var(--ink);
-  font:500 16px inherit;
-  font-family:inherit;
-  text-decoration:none;
-  background:none;
-  color:var(--ink);
-  cursor:pointer;
-  margin:0 8px 8px 0;
-  transition:.2s
-}
-
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.hero p{margin:22px 0 30px;font-size:19px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;border:1px solid var(--ink);text-decoration:none;font:500 16px inherit;font-family:inherit;background:none;color:var(--ink);cursor:pointer;margin:0 8px 8px 0;transition:.2s}
 .btn:hover{transform:translateY(-2px)}
-
-.btn:disabled{
-  opacity:.6;
-  cursor:not-allowed;
-  transform:none
-}
-
-.pri{
-  background:var(--blue);
-  border-color:var(--blue);
-  color:var(--bg)
-}
-
-:focus-visible{
-  outline:3px solid var(--blue);
-  outline-offset:3px
-}
-
-.rows>div{
-  display:grid;
-  grid-template-columns:1fr 1.4fr;
-  gap:32px;
-  padding:30px 0;
-  border-top:1px solid var(--line);
-  transition:background .2s
-}
-
-.rows>div:hover{background:var(--alt)}
-
-.rows ul{
-  padding-left:18px;
-  columns:2 220px;
-  margin-top:14px
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:28px
-}
-
-.item{
-  border-top:3px solid var(--ink);
-  padding-top:18px;
-  transition:border-color .2s
-}
-
+.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.rows>div{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;padding:30px 0;border-top:1px solid var(--line)}
+.rows ul{padding-left:18px;columns:2 220px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.item{border-top:3px solid var(--ink);padding-top:18px;transition:border-color .2s}
 .item:hover{border-color:var(--blue)}
-
-.ph{
-  border:1px dashed var(--mute);
-  border-radius:6px;
-  padding:24px
-}
-
-dt{
-  font-weight:700;
-  margin-top:12px
-}
-
-dd{color:var(--mute)}
-
-.band{
-  background:var(--navy);
-  color:#fff
-}
-
-.band p{
-  color:#c5d2e8;
-  margin:-12px 0 26px
-}
-
-.band .btn{
-  color:#fff;
-  border-color:#fff
-}
-
-form{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:28px
-}
-
-label{
-  font-weight:500;
-  font-size:15px;
-  display:block
-}
-
-input,select,textarea{
-  width:100%;
-  margin-top:6px;
-  padding:12px;
-  font:inherit;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:var(--bg);
-  color:var(--ink)
-}
-
+.ph{border:1px dashed var(--mute);border-radius:6px;padding:24px}
+dt{font-weight:700;margin-top:12px}dd{color:var(--mute)}
+.band{background:var(--navy);color:#fff}.band p{color:#c5d2e8;margin:-12px 0 26px}
+.band .btn{color:#fff;border-color:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+label{font-weight:500;font-size:15px;display:block}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .full{grid-column:1/-1}
-
-.err{
-  color:#d93a3a;
-  font-size:14px;
-  display:block
-}
-
-#status{
-  margin-top:12px;
-  font-size:15px
-}
-
-.hp{
-  position:absolute;
-  left:-10000px;
-  width:1px;
-  height:1px;
-  overflow:hidden
-}
-
-footer{
-  border-top:1px solid var(--line);
-  padding:32px 0;
-  font-size:15px
-}
-
-svg{
-  width:100%;
-  height:auto
-}
-
-svg g{transition:transform .3s}
-svg g:hover{transform:translateY(-9px)}
-
-main{animation:in .4s}
-
-@keyframes in{
-  from{opacity:0}
-}
-
-@media(max-width:760px){
-  .hero,.rows>div,form{
-    grid-template-columns:1fr
-  }
-
-  section{padding:52px 0}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *{
-    animation:none!important;
-    transition:none!important
-  }
-}
-
-.card{
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:24px;
-  transition:.25s;
-  background:var(--bg)
-}
-
-.card:hover{
-  transform:translateY(-6px);
-  border-color:var(--blue);
-  box-shadow:0 12px 28px #0b1f3a22
-}
-
+.err{color:#d93a3a;font-size:14px;display:block}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:15px}
+svg{width:100%;height:auto}
+svg g{transition:transform .3s}svg g:hover{transform:translateY(-9px)}
+main{animation:in .4s}@keyframes in{from{opacity:0}}
+@media(max-width:760px){.hero,.rows>div,form{grid-template-columns:1fr}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{border:1px solid var(--line);border-radius:8px;padding:24px;transition:.25s;background:var(--bg)}
+.card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 12px 28px #0b1f3a22}
 .card p{margin-bottom:10px}
-
-.slider{overflow:hidden}
-
-.track{
-  display:flex;
-  transition:transform .45s
-}
-
-.slide{
-  flex:0 0 100%;
-  padding:32px;
-  border:1px dashed var(--mute);
-  border-radius:8px
-}
-
-.slide p{
-  font-size:20px;
-  margin-bottom:14px
-}
-
-.ctrl{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  margin-top:16px
-}
-
-.ctrl button{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:1px solid var(--ink);
-  background:none;
-  color:var(--ink);
-  cursor:pointer;
-  font-size:20px;
-  transition:.2s
-}
-
-.ctrl button:hover{
-  background:var(--blue);
-  border-color:var(--blue);
-  color:var(--bg)
-}
-
-.video{
-  aspect-ratio:16/9;
-  max-width:760px;
-  display:grid;
-  place-items:center;
-  border:1px dashed var(--mute);
-  border-radius:8px;
-  overflow:hidden
-}
-
-.video iframe{
-  width:100%;
-  height:100%;
-  border:0
-}
-
-.video button{
-  width:100%;
-  height:100%;
-  border:0;
-  cursor:pointer;
-  background:center/cover;
-  color:var(--ink);
-  font:700 18px inherit
-}
+nav a{transition:color .2s}nav a:hover{color:var(--blue)}
+.rows>div{transition:background .2s}.rows>div:hover{background:var(--alt)}
+.slider{overflow:hidden}.track{display:flex;transition:transform .45s}
+.slide{flex:0 0 100%;padding:32px;border:1px dashed var(--mute);border-radius:8px}
+.slide p{font-size:20px;margin-bottom:14px}
+.ctrl{display:flex;gap:10px;align-items:center;margin-top:16px}
+.ctrl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-size:20px;transition:.2s}
+.ctrl button:hover{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.video{aspect-ratio:16/9;max-width:760px;display:grid;place-items:center;border:1px dashed var(--mute);border-radius:8px;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}.video button{width:100%;height:100%;border:0;cursor:pointer;background:center/cover;color:var(--ink);font:700 18px inherit}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+#status{margin-top:12px;font-size:15px}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.plans{align-items:stretch}.plan{display:flex;flex-direction:column}.plan ul{padding-left:18px;margin:8px 0 22px;flex:1}.plan .btn{text-align:center;margin:0}
+.plan.best{border:2px solid var(--blue)}.tag{color:var(--blue);font-weight:700;font-size:14px;min-height:24px}.cost{font-size:34px;font-weight:700;color:var(--ink)}
+dialog{margin:auto;width:min(640px,100% - 24px);max-height:92vh;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b1f3acc}dialog h2{font-size:28px;margin:0}dialog form{margin-top:18px}[hidden]{display:none!important}
 </style>
 </head>
-
 <body>
-
-<header>
-  <nav class="w" aria-label="Main"></nav>
-</header>
-
+<header><nav class="w" aria-label="Main"></nav></header>
 <main tabindex="-1"></main>
-
-<footer>
-  <div class="w">
-    <p><b>RKWEB</b>. Build. Automate. Scale.</p>
-  </div>
-</footer>
-
+<footer><div class="w"><p><b>RKWEB</b>. Build. Automate. Scale.</p></div></footer>
 <script>
-
-// ==================================================
-// CONFIGURATION
-// ==================================================
-
-const EMAIL = "hello@rkweb.co";
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdX5oi8d86AwZWIvM42rpD70X4VP5MRhHJ0AGLayqC2lTE4wEXHYWlif09nrpBJW0n/exec";
-
-const PAGES = [
-  "home",
-  "services",
-  "training",
-  "about",
-  "work",
-  "technologies",
-  "contact"
-];
-
-
-// ==================================================
-// GENERAL HELPERS
-// ==================================================
-
-const btn = (t,h,p) =>
-  `<a class="btn ${p?"pri":""}" href="#${h}">${t}</a>`;
-
-const sec = (title,body,cls="") =>
-  `<section class="${cls}">
-    <div class="w">
-      <h2>${title}</h2>
-      ${body}
-    </div>
-  </section>`;
-
-const items = a =>
-  `<div class="grid">
-    ${a.map(([t,d]) =>
-      `<div class="item">
-        <h3>${t}</h3>
-        <p>${d}</p>
-      </div>`
-    ).join("")}
-  </div>`;
-
-const head = (t,d) =>
-  `<section class="alt">
-    <div class="w">
-      <h1>${t}</h1>
-      <p style="margin-top:20px">${d}</p>
-    </div>
-  </section>`;
-
-
-// ==================================================
-// SERVICES
-// ==================================================
-
-const SERVICES = [
-  [
-    "Cloud and DevOps consulting",
-    "Infrastructure that is secure, repeatable and sized for what you actually run, so releases carry less risk.",
-    [
-      "AWS architecture",
-      "Cloud migration",
-      "Kubernetes and containers",
-      "CI/CD pipelines",
-      "Infrastructure as Code",
-      "Security and cost optimisation"
-    ],
-    "Discuss Your Project"
-  ],
-  [
-    "Engineering and automation",
-    "Replace manual steps with tested automation, so your team spends its time on the product.",
-    [
-      "Infrastructure automation",
-      "Deployment automation",
-      "System architecture",
-      "Application deployment",
-      "Monitoring and observability",
-      "Scalable infrastructure"
-    ],
-    "Hire Our Team"
-  ],
-  [
-    "Technical training",
-    "Hands-on sessions that build skills your team can use at work. One-to-one and batch training online; in-person in Ahmedabad.",
-    [
-      "AWS certification preparation",
-      "Kubernetes",
-      "DevOps practices",
-      "Corporate programmes",
-      "Customised team upskilling"
-    ],
-    "Train Your Team"
-  ],
-  [
-    "Managed infrastructure and support",
-    "Subscription-based support for companies that need dependable help without building a full operations team.",
-    [
-      "Infrastructure management",
-      "Cloud monitoring",
-      "Deployment support",
-      "Troubleshooting",
-      "Ongoing technical assistance"
-    ],
-    "Get Technical Support"
-  ]
-];
-
-const serviceRows = full =>
-  `<div class="rows">
-    ${SERVICES.map(([t,d,l,c]) =>
-      `<div>
-        <h3>${t}</h3>
-        <div>
-          <p>${d}</p>
-          ${full
-            ? `<ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>
-               <p style="margin-top:18px">${btn(c,"contact")}</p>`
-            : ""
-          }
-        </div>
-      </div>`
-    ).join("")}
-  </div>`;
-
-
-// ==================================================
-// WHY RKWEB
-// ==================================================
-
-const WHY = [
-  [
-    "Practical engineering",
-    "Advice grounded in building and operating systems, not slideware."
-  ],
-  [
-    "Business focus",
-    "We start with the problem and its cost, then choose the tools."
-  ],
-  [
-    "Reliability",
-    "Monitoring, rollback and recovery are planned from the start."
-  ],
-  [
-    "Automation first",
-    "Repeated work is scripted, versioned and reviewable."
-  ],
-  [
-    "Clear communication",
-    "You know what is being done, why, and what comes next."
-  ],
-  [
-    "Flexible engagement",
-    "Fixed-scope projects, training programmes or a support subscription."
-  ]
-];
-
-
-// ==================================================
-// TECHNOLOGIES
-// ==================================================
-
-const TECH = [
-  [
-    "Cloud",
-    "AWS, Azure, Google Cloud and Alibaba Cloud for compute, networking and managed services."
-  ],
-  [
-    "Containers",
-    "Docker and Kubernetes (EKS, AKS, Rancher) to package and run applications consistently."
-  ],
-  [
-    "Infrastructure as Code",
-    "Terraform, so environments can be reviewed and rebuilt."
-  ],
-  [
-    "Delivery",
-    "GitHub Actions, GitLab CI/CD, Jenkins and Argo CD for controlled releases."
-  ],
-  [
-    "Observability",
-    "Prometheus and Grafana to spot problems and trace their cause."
-  ],
-  [
-    "Foundations",
-    "Linux, PostgreSQL, Python and Bash."
-  ]
-];
-
-
-// ==================================================
-// PROJECTS
-// ==================================================
-
-const PROJECTS = [
-  {
-    title: "Cloud-Native Kubernetes Infrastructure",
-    overview: "Designed and supported cloud-native infrastructure for business applications, including Kubernetes-based environments.",
-    challenge: "Maintaining reliable application deployments, container orchestration and scalable infrastructure across environments.",
-    solution: "Worked with Kubernetes, Docker, Rancher and cloud infrastructure to manage deployments, improve reliability and automate operational workflows.",
-    technologies: "Kubernetes, Docker, Rancher, GKE, AWS, Linux",
-    results: "Improved deployment consistency and simplified infrastructure operations."
-  },
-  {
-    title: "SaaS Infrastructure and Deployment Automation",
-    overview: "Worked on deploying and managing SaaS applications with separate development, QA and production environments.",
-    challenge: "Managing application deployments, databases, networking, SSL certificates and environment-specific configurations.",
-    solution: "Implemented Docker-based deployments, Caddy reverse proxy, DNS automation and PostgreSQL infrastructure.",
-    technologies: "AWS, Docker, Docker Compose, PostgreSQL, Redis, Caddy, Route 53",
-    results: "Established structured deployment environments and repeatable application deployment workflows."
-  },
-  {
-    title: "AI Model Hosting on AWS",
-    overview: "Worked on hosting and running Llama-based AI models on AWS infrastructure.",
-    challenge: "Deploying large language models while balancing compute resources, infrastructure costs and performance.",
-    solution: "Configured AWS EC2 infrastructure, model storage, Docker environments and llama.cpp for running quantized Llama models.",
-    technologies: "AWS EC2, Linux, Docker, Docker Compose, Llama 3, llama.cpp",
-    results: "Established a self-hosted environment for running multiple AI models."
-  }
-];
-
-const project = p =>
-  `<article class="ph">
-    <h3>${p.title}</h3>
-    <dl>
-      <dt>Overview</dt>
-      <dd>${p.overview}</dd>
-
-      <dt>Challenge</dt>
-      <dd>${p.challenge}</dd>
-
-      <dt>Solution</dt>
-      <dd>${p.solution}</dd>
-
-      <dt>Technologies</dt>
-      <dd>${p.technologies}</dd>
-
-      <dt>Results</dt>
-      <dd>${p.results}</dd>
-    </dl>
-  </article>`;
-
-const work =
-  `<div class="grid">
-    ${PROJECTS.map(project).join("")}
-  </div>`;
-
-
-// ==================================================
-// CTA
-// ==================================================
-
-const cta =
-  `<section class="band">
-    <div class="w">
-      <h2>Tell us what you need to build or fix.</h2>
-      <p>Share the problem and we will suggest a practical next step.</p>
-      ${btn("Discuss Your Project","contact")}
-    </div>
-  </section>`;
-
-
-// ==================================================
-// SVG DIAGRAM
-// ==================================================
-
-const stack =
-  `<svg viewBox="0 0 440 400" role="img"
-    aria-label="Layers of a delivery platform: code, pipeline, Kubernetes, cloud">
-    ${[
-      "Cloud infrastructure",
-      "Kubernetes platform",
-      "CI/CD pipeline",
-      "Application code"
-    ].map((t,i) => {
-      const y = 270-i*72;
-      const c = i==2 ? "var(--blue)" : "var(--ink)";
-
-      return `
-        <g>
-          <path d="M20 ${y}l130-55 130 55-130 55z"
-            fill="var(--alt)" stroke="${c}" stroke-width="1.5"/>
-          <path d="M20 ${y}v14l130 55 130-55v-14"
-            fill="none" stroke="${c}"/>
-          <path d="M280 ${y}h24" stroke="${c}"/>
-          <text x="310" y="${y+4}" font-size="13"
-            fill="currentColor">${t}</text>
-        </g>`;
-    }).join("")}
-  </svg>`;
-
-
-// ==================================================
-// TRAINING
-// ==================================================
-
-const YOUTUBE_ID = "krIBGTCSTaY";
-
-const TRAININGS = [
-  ["AWS certification","Preparation for AWS certification with hands-on labs."],
-  ["DevOps","Git, CI/CD, containers and automation as one workflow."],
-  ["Kubernetes","Deploy, scale and troubleshoot applications on clusters."],
-  ["Terraform","Write, review and reuse Infrastructure as Code."],
-  ["Azure DevOps","Boards, repositories and pipelines for team delivery."],
-  ["Corporate upskilling","A programme shaped around your team’s stack and goals."]
-];
-
-const trainings =
-  `<div class="grid">
-    ${TRAININGS.map(([t,d]) =>
-      `<div class="card">
-        <h3>${t}</h3>
-        <p>${d}</p>
-        <p>1:1 or batch, online. In-person in Ahmedabad.</p>
-        <a href="#contact">Enquire about this training</a>
-      </div>`
-    ).join("")}
-  </div>`;
-
-const video =
-  `<div class="video">
-    ${YOUTUBE_ID
-      ? `<button data-play aria-label="Play video"
-           style="background-image:url(https://i.ytimg.com/vi/${YOUTUBE_ID}/hqdefault.jpg)">
-           ▶ Play video
-         </button>`
-      : "<p>Your YouTube video will appear here.</p>"
-    }
-  </div>`;
-
-
-// ==================================================
-// STUDENT TESTIMONIALS
-// ==================================================
-
-const STUDENT_TESTIMONIALS = [
-  {
-    name: "Akindele",
-    course: "Technical Training",
-    feedback: "Sajiya is a masterful teacher who is kind, patient and responsive to every question. She has a well-structured curriculum with clear examples that are easy to understand and follow."
-  },
-  {
-    name: "Alfredo",
-    course: "DevOps Training",
-    feedback: "She really knows her stuff. Her technical knowledge and professionalism exceeded my expectations. She even adapted our lesson to help me prepare for an upcoming interview. I genuinely enjoyed working with her and will definitely sign up for another course."
-  },
-  {
-    name: "Ali",
-    course: "Cloud Engineering",
-    feedback: "I especially appreciated how you connected theory with real-world scenarios, helping me understand how these skills apply in actual cloud environments like AWS. Thank you, Sajiya, for your guidance and support throughout the course."
-  }
-];
-
-const students =
-  `<div class="grid">
-    ${STUDENT_TESTIMONIALS.map(s =>
-      `<figure class="card" style="margin:0">
-        <p>"${s.feedback}"</p>
-        <figcaption>
-          <b>${s.name}</b><br>
-          ${s.course}
-        </figcaption>
-      </figure>`
-    ).join("")}
-  </div>`;
-
-
-// ==================================================
-// CLIENT TESTIMONIALS
-// ==================================================
-
-const CLIENT_TESTIMONIALS = [
-  {
-    name: "Tobias Jany",
-    role: "Founder & CEO, Vectoplan",
-    feedback: "I had the pleasure of working with Sajiya on several complex projects. She consistently demonstrated deep expertise in DevOps, particularly Kubernetes and Docker. Her ability to design and manage scalable, containerized applications and deployment pipelines is impressive. Her collaborative mindset and dedication to automation have significantly optimized our workflows. I highly recommend her."
-  },
-  {
-    name: "Haneef Haroon",
-    role: "Senior Systems and DevOps Engineer",
-    feedback: "I've worked with Sajiya and have been impressed by her ability to learn quickly, handle pressure, introduce new ideas and multitask. She sees challenges as opportunities to learn and improve. She is also an excellent team player. I highly recommend her."
-  },
-  {
-    name: "Sufiyan",
-    role: "Senior DevOps Engineer",
-    feedback: "I was working on a project and got stuck. I reached out to Sajiya at the last minute, and she helped me with all her efforts. I would definitely recommend hiring her."
-  }
-];
-
-const slider =
-  `<div class="slider" aria-live="polite">
-    <div class="track">
-      ${CLIENT_TESTIMONIALS.map(t =>
-        `<div class="slide">
-          <p>"${t.feedback}"</p>
-          <b>${t.name}</b><br>
-          ${t.role}
-        </div>`
-      ).join("")}
-    </div>
-  </div>
-  <div class="ctrl">
-    <button data-step="-1" aria-label="Previous feedback">‹</button>
-    <button data-step="1" aria-label="Next feedback">›</button>
-    <span class="count">1 of ${CLIENT_TESTIMONIALS.length}</span>
-  </div>`;
-
-
-// ==================================================
-// CONTACT FORM
-// ==================================================
-
-const contactForm = `
-  <p>Email us at <a href="mailto:${EMAIL}">${EMAIL}</a></p>
-
-  <form id="contactForm" novalidate>
-
-    <label>
-      Name
-      <input name="name"
-        autocomplete="name"
-        maxlength="100"
-        required>
-      <span class="err"></span>
-    </label>
-
-    <label>
-      Business email
-      <input name="email"
-        type="email"
-        autocomplete="email"
-        maxlength="254"
-        required>
-      <span class="err"></span>
-    </label>
-
-    <label>
-      Company
-      <input name="company"
-        autocomplete="organization"
-        maxlength="150"
-        required>
-      <span class="err"></span>
-    </label>
-
-    <label>
-      Service required
-      <select name="service" required>
-        <option value="">Choose a service</option>
-        ${SERVICES.map(s=>`<option>${s[0]}</option>`).join("")}
-      </select>
-      <span class="err"></span>
-    </label>
-
-    <label class="full">
-      Project details
-      <textarea name="details"
-        rows="6"
-        maxlength="4500"
-        minlength="20"
-        required></textarea>
-      <span class="err"></span>
-    </label>
-
-    <div class="hp" aria-hidden="true">
-      <label>
-        Leave this field empty
-        <input name="website"
-          tabindex="-1"
-          autocomplete="off">
-      </label>
-    </div>
-
-    <div class="full">
-      <button type="submit" class="btn pri" id="submitBtn">
-        Send Enquiry
-      </button>
-
-      <p id="status" role="status" aria-live="polite"></p>
-    </div>
-
-  </form>
-
-  <p>We look forward to hearing what you are working on.</p>
-`;
-
-
-// ==================================================
-// WEBSITE PAGES
-// ==================================================
-
-const VIEWS = {
-
-home:
-`<section>
-  <div class="w hero">
-    <div>
-      <h1>Technology That Moves Your Business Forward.</h1>
-      <p>We help businesses build reliable cloud infrastructure, automate operations, and engineer scalable technology solutions.</p>
-      ${btn("Explore Our Services","services",1)}
-      ${btn("Talk to Our Team","contact")}
-    </div>
-    ${stack}
-  </div>
-</section>
-
-${sec("Engineering support for growing businesses",
-  "<p>RKWEB is a technology consulting and engineering company. We design, automate and support cloud systems, and we train the teams who run them.</p>","alt")}
-
+const EMAIL="salatsajiya7.8.6@gmail.com "; 
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxdX5oi8d86AwZWIvM42rpD70X4VP5MRhHJ0AGLayqC2lTE4wEXHYWlif09nrpBJW0n/exec";
+const PAGES=["home","services","training","about","work","technologies","contact"];
+const btn=(t,h,p)=>`<a class="btn ${p?"pri":""}" href="#${h}">${t}</a>`;
+const sec=(title,body,cls="")=>`<section class="${cls}"><div class="w"><h2>${title}</h2>${body}</div></section>`;
+const items=a=>`<div class="grid">${a.map(([t,d])=>`<div class="item"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>`;
+const head=(t,d)=>`<section class="alt"><div class="w"><h1>${t}</h1><p style="margin-top:20px">${d}</p></div></section>`;
+
+const SERVICES=[
+["Cloud and DevOps consulting","Infrastructure that is secure, repeatable and sized for what you actually run, so releases carry less risk.",["AWS architecture","Cloud migration","Kubernetes and containers","CI/CD pipelines","Infrastructure as Code","Security and cost optimisation"],"Discuss Your Project"],
+["Engineering and automation","Replace manual steps with tested automation, so your team spends its time on the product.",["Infrastructure automation","Deployment automation","System architecture","Application deployment","Monitoring and observability","Scalable infrastructure"],"Hire Our Team"],
+["Technical training","Hands-on sessions that build skills your team can use at work. One-to-one and batch training online; in-person in Ahmedabad.",["AWS certification preparation","Kubernetes","DevOps practices","Corporate programmes","Customised team upskilling"],"Train Your Team"],
+["Managed infrastructure and support","Subscription-based support for companies that need dependable help without building a full operations team.",["Infrastructure management","Cloud monitoring","Deployment support","Troubleshooting","Ongoing technical assistance"],"Get Technical Support"]];
+const serviceRows=full=>`<div class="rows">${SERVICES.map(([t,d,l,c])=>`<div><h3>${t}</h3><div><p>${d}</p>${full?`<ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><p style="margin-top:18px">${btn(c,"contact")}</p>`:""}</div></div>`).join("")}</div>`;
+
+const WHY=[["Practical engineering","Advice grounded in building and operating systems, not slideware."],["Business focus","We start with the problem and its cost, then choose the tools."],["Reliability","Monitoring, rollback and recovery are planned from the start."],["Automation first","Repeated work is scripted, versioned and reviewable."],["Clear communication","You know what is being done, why, and what comes next."],["Flexible engagement","Fixed-scope projects, training programmes or a support subscription."]];
+
+const TECH=[["Cloud","AWS, Azure, Google Cloud and Alibaba Cloud for compute, networking and managed services."],["Containers","Docker and Kubernetes (EKS, AKS, Rancher) to package and run applications consistently."],["Infrastructure as Code","Terraform, so environments can be reviewed and rebuilt."],["Delivery","GitHub Actions, GitLab CI/CD, Jenkins and Argo CD for controlled releases."],["Observability","Prometheus and Grafana to spot problems and trace their cause."],["Foundations","Linux, PostgreSQL, Python and Bash."]];
+
+const PROJECTS=[
+["Cloud-Native Kubernetes Infrastructure","Designed and supported cloud-native infrastructure for business applications, including Kubernetes-based environments.","Maintaining reliable application deployments, container orchestration and scalable infrastructure across environments.","Worked with Kubernetes, Docker, Rancher and cloud infrastructure to manage deployments, improve reliability and automate operational workflows.","Kubernetes, Docker, Rancher, GKE, AWS, Linux","Improved deployment consistency and simplified infrastructure operations."],
+["SaaS Infrastructure and Deployment Automation","Worked on deploying and managing SaaS applications with separate development, QA and production environments.","Managing application deployments, databases, networking, SSL certificates and environment-specific configurations.","Implemented Docker-based deployments, Caddy reverse proxy, DNS automation and PostgreSQL infrastructure.","AWS, Docker, Docker Compose, PostgreSQL, Redis, Caddy, Route 53","Established structured deployment environments and repeatable application deployment workflows."],
+["AI Model Hosting on AWS","Worked on hosting and running Llama-based AI models on AWS infrastructure.","Deploying large language models while balancing compute resources, infrastructure costs and performance.","Configured AWS EC2 infrastructure, model storage, Docker environments and llama.cpp for running quantized Llama models.","AWS EC2, Linux, Docker, Docker Compose, Llama 3, llama.cpp","Established a self-hosted environment for running multiple AI models."]];
+const project=([t,...v])=>`<article class="ph"><h3>${t}</h3><dl>${["Overview","Challenge","Solution","Technologies","Results"].map((k,i)=>`<dt>${k}</dt><dd>${v[i]}</dd>`).join("")}</dl></article>`;
+const work=`<div class="grid">${PROJECTS.map(project).join("")}</div>`;
+const cta=`<section class="band"><div class="w"><h2>Tell us what you need to build or fix.</h2><p>Share the problem and we will suggest a practical next step.</p>${btn("Discuss Your Project","contact")}</div></section>`;
+
+const stack=`<svg viewBox="0 0 440 400" role="img" aria-label="Layers of a delivery platform: code, pipeline, Kubernetes, cloud">${["Cloud infrastructure","Kubernetes platform","CI/CD pipeline","Application code"].map((t,i)=>{const y=270-i*72,c=i==2?"var(--blue)":"var(--ink)";return`<g><path d="M20 ${y}l130-55 130 55-130 55z" fill="var(--alt)" stroke="${c}" stroke-width="1.5"/><path d="M20 ${y}v14l130 55 130-55v-14" fill="none" stroke="${c}"/><path d="M280 ${y}h24" stroke="${c}"/><text x="310" y="${y+4}" font-size="13" fill="currentColor">${t}</text></g>`}).join("")}</svg>`;
+
+const YOUTUBE_ID="krIBGTCSTaY"; // paste the 11-character video ID, e.g. the part after watch?v=
+const TRAININGS=[["AWS certification","Preparation for AWS certification with hands-on labs."],["DevOps","Git, CI/CD, containers and automation as one workflow."],["Kubernetes","Deploy, scale and troubleshoot applications on clusters."],["Terraform","Write, review and reuse Infrastructure as Code."],["Azure DevOps","Boards, repositories and pipelines for team delivery."],["Corporate upskilling","A programme shaped around your team’s stack and goals."]];
+const trainings=`<div class="grid">${TRAININGS.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p><p>1:1 or batch, online. In-person in Ahmedabad.</p><button class="btn" data-enrol="Group Training" data-course="${t}">Enrol</button></div>`).join("")}</div>`;
+const video=`<div class="video">${YOUTUBE_ID?`<button data-play aria-label="Play video" style="background-image:url(https://i.ytimg.com/vi/${YOUTUBE_ID}/hqdefault.jpg)">▶ Play video</button>`:"<p>Your YouTube video will appear here.</p>"}</div>`;
+const STUDENT_TESTIMONIALS=[
+["Akindele","Technical Training","Sajiya is a masterful teacher who is kind, patient and responsive to every question. She has a well-structured curriculum with clear examples that are easy to understand and follow."],
+["Alfredo","DevOps Training","She really knows her stuff. Her technical knowledge and professionalism exceeded my expectations. She even adapted our lesson to help me prepare for an upcoming interview. I genuinely enjoyed working with her and will definitely sign up for another course."],
+["Ali","Cloud Engineering","I especially appreciated how you connected theory with real-world scenarios, helping me understand how these skills apply in actual cloud environments like AWS. Thank you, Sajiya, for your guidance and support throughout the course."]];
+const students=`<div class="grid">${STUDENT_TESTIMONIALS.map(([n,c,f])=>`<figure class="card" style="margin:0"><p>"${f}"</p><figcaption><b>${n}</b><br>${c}</figcaption></figure>`).join("")}</div>`;
+const CLIENT_TESTIMONIALS=[
+["Tobias Jany","Founder & CEO, Vectoplan","I had the pleasure of working with Sajiya on several complex projects. She consistently demonstrated deep expertise in DevOps, particularly Kubernetes and Docker. Her ability to design and manage scalable, containerized applications and deployment pipelines is impressive. Her collaborative mindset and dedication to automation have significantly optimized our workflows. I highly recommend her."],
+["Haneef Haroon","Senior Systems and DevOps Engineer","I've worked with Sajiya and have been impressed by her ability to learn quickly, handle pressure, introduce new ideas and multitask. She sees challenges as opportunities to learn and improve. She is also an excellent team player. I highly recommend her."],
+["Sufiyan","Senior DevOps Engineer","I was working on a project and got stuck. I reached out to Sajiya at the last minute, and she helped me with all her efforts. I would definitely recommend hiring her."]];
+const slider=`<div class="slider" aria-live="polite"><div class="track">${CLIENT_TESTIMONIALS.map(([n,r,f])=>`<div class="slide"><p>"${f}"</p><b>${n}</b><br>${r}</div>`).join("")}</div></div><div class="ctrl"><button data-step="-1" aria-label="Previous feedback">‹</button><button data-step="1" aria-label="Next feedback">›</button><span class="count">1 of 3</span></div>`;
+const MODELS=[
+["Group Training","₹19,999","per student","Maximum 20 students per batch",["Instructor-led sessions","Practical demonstrations","Group interaction"]],
+["Small Group Training","₹50,000","per student","Maximum 5 students",["More personalised attention","Interactive practical demonstrations","More individual discussion"]],
+["Personal Mentorship (1:1)","$20","per hour","1 student, 1 instructor",["Flexible scheduling","Personalised learning","Direct guidance and mentoring"]]];
+const pricing=`<div class="grid plans">${MODELS.map(([n,p,u,c,l],i)=>`<div class="card plan ${i?"":"best"}"><div class="tag">${i?"":"Recommended"}</div><h3>${n}</h3><div><span class="cost">${p}</span> ${u}</div><p><b>${c}</b></p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>${i?"":"<p>Join an upcoming batch with up to 20 learners. Each student registers individually. Batch commencement is subject to minimum enrolment.</p>"}<button class="btn ${i?"":"pri"}" data-enrol="${n}">Enrol in ${n.replace(" (1:1)","")}</button></div>`).join("")}</div>
+<p style="margin-top:24px">Group batches start once at least 15 students have enrolled (proposed minimum). Personal mentorship is scheduled individually. Registering does not guarantee an immediate start date, and no payment is collected here.</p>`;
+const VIEWS={
+home:`<section><div class="w hero"><div><h1>Technology That Moves Your Business Forward.</h1><p>We help businesses build reliable cloud infrastructure, automate operations, and engineer scalable technology solutions.</p>${btn("Explore Our Services","services",1)}${btn("Talk to Our Team","contact")}</div>${stack}</div></section>
+${sec("Engineering support for growing businesses","<p>RKWEB is a technology consulting and engineering company. We design, automate and support cloud systems, and we train the teams who run them.</p>","alt")}
 ${sec("What we do",serviceRows(false)+btn("View all services","services"))}
-
 ${sec("Why RKWEB",items(WHY),"alt")}
-
-${sec("Technology expertise",
-  items(TECH.slice(0,3))+"<br>"+btn("See our technologies","technologies"))}
-
+${sec("Technology expertise",items(TECH.slice(0,3))+"<br>"+btn("See our technologies","technologies"))}
 ${sec("Selected work",work,"alt")}
-
-${sec("Client feedback",slider)}
-
-${cta}`,
-
-services:
-head("Services","Consulting, engineering, training and ongoing support. Engage us for one of these or combine them.")+
-sec("How we can help",serviceRows(true))+
-cta,
-
-training:
-head("Training","Practical, hands-on training for individuals and teams.")+
-sec("All trainings",trainings)+
-sec("Watch a session",video,"alt")+
-sec("What students say",students)+
-cta,
-
-about:
-head("About RKWEB","We are a technology consulting and engineering company focused on systems that stay understandable and maintainable as businesses grow.")+
-sec("How we work",items([
-  ["Understand","We learn how your system runs today and where it causes friction."],
-  ["Design","We propose the simplest architecture that meets your needs, with trade-offs explained."],
-  ["Build and hand over","We automate, document and make sure your team can operate the result."]
-]))+
-sec("Why RKWEB",items(WHY),"alt")+
-cta,
-
-work:
-head("Our work","Cloud infrastructure, SaaS deployments and AI hosting projects.")+
-sec("Projects",work)+
-cta,
-
-technologies:
-head("Technologies","We choose tools for the job and for your team’s ability to maintain them.")+
-sec("Our toolkit",items(TECH))+
-cta,
-
-contact:
-head("Discuss your project","Tell us about your goals, current setup and timeline.")+
-sec("Business enquiry",contactForm)
-
+${sec("Client feedback",slider)}${cta}`,
+services:head("Services","Consulting, engineering, training and ongoing support. Engage us for one of these or combine them.")+sec("How we can help",serviceRows(true))+cta,
+training:head("Training","Practical, hands-on training for individuals and teams.")+sec("Choose Your Learning Experience",pricing)+
+sec("All trainings",trainings,"alt")+sec("Watch a session",video,"alt")+sec("What students say",students)+cta,
+about:head("About RKWEB","We are a technology consulting and engineering company focused on systems that stay understandable and maintainable as businesses grow.")+sec("How we work",items([["Understand","We learn how your system runs today and where it causes friction."],["Design","We propose the simplest architecture that meets your needs, with trade-offs explained."],["Build and hand over","We automate, document and make sure your team can operate the result."]]))+sec("Why RKWEB",items(WHY),"alt")+cta,
+work:head("Our work","Cloud infrastructure, SaaS deployments and AI hosting projects.")+sec("Projects",work)+cta,
+technologies:head("Technologies","We choose tools for the job and for your team’s ability to maintain them.")+sec("Our toolkit",items(TECH))+cta,
+contact:head("Discuss your project","Tell us about your goals, current setup and timeline.")+sec("Business enquiry",`<p>Email us at <a href="mailto:${EMAIL}">${EMAIL}</a></p><form id="contactForm" novalidate>
+<label>Name<input name="name" maxlength="100" autocomplete="name" required><span class="err"></span></label>
+<label>Business email<input name="email" maxlength="254" type="email" autocomplete="email" required><span class="err"></span></label>
+<label>Company<input name="company" maxlength="150" autocomplete="organization" required><span class="err"></span></label>
+<label>Service required<select name="service" required><option value="">Choose a service</option>${SERVICES.map(s=>`<option>${s[0]}</option>`).join("")}</select><span class="err"></span></label>
+<label class="full">Project details<textarea name="details" maxlength="4500" rows="6" required minlength="20"></textarea><span class="err"></span></label>
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div><div class="full"><button type="submit" class="btn pri" id="submitBtn">Send Enquiry</button><p id="status" role="status"></p></div></form><p>We look forward to hearing what you are working on.</p>`)
 };
 
-
-// ==================================================
-// NAVIGATION AND RENDERING
-// ==================================================
-
-const nav = document.querySelector("nav");
-const main = document.querySelector("main");
-
-let slide = 0;
-
+const nav=document.querySelector("nav"),main=document.querySelector("main");
 function render(){
-
-  const id = PAGES.includes(location.hash.slice(1))
-    ? location.hash.slice(1)
-    : "home";
-
-  nav.innerHTML =
-    `<a class="logo" href="#home">RKWEB</a>`+
-    PAGES.slice(1).map(p =>
-      `<a href="#${p}" ${p==id?'aria-current="page"':""}>
-        ${p[0].toUpperCase()+p.slice(1)}
-      </a>`
-    ).join("");
-
-  main.innerHTML = VIEWS[id];
-
-  slide = 0;
-
+  const id=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  nav.innerHTML=`<a class="logo" href="#home">RKWEB</a>`+PAGES.slice(1).map(p=>`<a href="#${p}" ${p==id?'aria-current="page"':""}>${p[0].toUpperCase()+p.slice(1)}</a>`).join("");
+  main.innerHTML=VIEWS[id];
+  slide=0;
   scrollTo(0,0);
 }
-
-function play(b){
-
-  b.parentNode.innerHTML =
-    `<iframe
-      src="https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?autoplay=1&mute=1"
-      title="RKWEB video"
-      allow="autoplay; encrypted-media; fullscreen"
-      allowfullscreen>
-    </iframe>`;
-}
-
-
-// ==================================================
-// INTERACTIONS
-// ==================================================
-
-main.addEventListener("mouseover",e=>{
-
-  const b = e.target.closest("[data-play]");
-
-  if(b) play(b);
-
-});
-
+let slide=0;
+const play=b=>{b.parentNode.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?autoplay=1&mute=1" title="RKWEB video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`};
+main.addEventListener("mouseover",e=>{const b=e.target.closest("[data-play]");if(b)play(b)});
 main.addEventListener("click",e=>{
-
-  const v = e.target.closest("[data-play]");
-
-  if(v) play(v);
-
-  const b = e.target.closest("[data-step]");
-
-  if(!b) return;
-
-  const total = CLIENT_TESTIMONIALS.length;
-
-  slide = (slide + Number(b.dataset.step) + total) % total;
-
-  main.querySelector(".track").style.transform =
-    `translateX(-${slide*100}%)`;
-
-  main.querySelector(".count").textContent =
-    `${slide+1} of ${total}`;
-
+  const v=e.target.closest("[data-play]");if(v)play(v);
+  const b=e.target.closest("[data-step]");if(!b)return;
+  slide=(slide+ +b.dataset.step+3)%3;
+  main.querySelector(".track").style.transform=`translateX(-${slide*100}%)`;
+  main.querySelector(".count").textContent=`${slide+1} of 3`;
 });
+addEventListener("hashchange",()=>{render();main.focus({preventScroll:true})});
+main.addEventListener("submit",async e=>{
+  if(e.target.id!=="contactForm")return;
+  e.preventDefault();
+  const form=e.target;
+  let bad=null;
+  form.querySelectorAll("input:not([name='website']),select,textarea").forEach(el=>{
+    const v=el.value.trim();
+    const msg=!v?"This field is required.":el.type==="email"&&!el.validity.valid?"Enter a valid email address.":el.name==="details"&&v.length<20?"Please write at least 20 characters.":"";
+    el.parentElement.querySelector(".err").textContent=msg;
+    el.setAttribute("aria-invalid",String(!!msg));
+    if(msg&&!bad)bad=el;
+  });
+  const status=form.querySelector("#status"),button=form.querySelector("#submitBtn");
+  if(bad){status.textContent="";bad.focus();return}
+  if(form.elements.website.value){status.textContent="Submission received.";return}
+  const d=new FormData(form),get=k=>d.get(k).trim();
+  const payload=new URLSearchParams({name:get("name"),email:get("email"),message:`COMPANY: ${get("company")}\n\nSERVICE REQUIRED: ${get("service")}\n\nPROJECT DETAILS:\n${get("details")}`,website:""});
+  button.disabled=true;button.textContent="Sending...";status.textContent="Submitting your enquiry...";
+  try{
+    await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:payload});
+    status.textContent="Your enquiry has been submitted. Thank you for contacting RKWEB!";
+    form.reset();
+  }catch(err){
+    console.error("Contact form error:",err);
+    status.textContent="Unable to submit your enquiry. Please email us directly at "+EMAIL;
+  }finally{
+    button.disabled=false;button.textContent="Send Enquiry";
+  }
+});
+render();
+</script>
+<style>
+.salebar{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:center;padding:9px 16px;background:#a4161a;color:#fff;font-size:15px}
+.salebar[hidden]{display:none}
+.salebar a{color:#fff;font-weight:700}
+.offer{border:2px solid #c9252b;border-radius:10px;padding:32px;transition:.25s}
+.offer:hover{transform:translateY(-4px);box-shadow:0 14px 30px #a4161a33}
+.offer .price{font-size:42px;font-weight:700;color:var(--ink);margin:6px 0}
+.offer s{font-size:22px;color:var(--mute);margin-left:12px}
+.offer .left{font-weight:700;color:var(--ink);margin-bottom:18px}
+</style>
+<script>
+(()=>{
+  const SALE_END = new Date("2027-01-03T23:59:59+05:30"); // change the last date here
+  if (Date.now() >= SALE_END) return;
 
-addEventListener("hashchange",()=>{
+  const bar = document.createElement("div");
+  bar.className = "salebar";
+  bar.innerHTML = `<span>🎄 Christmas &amp; New Year Sale: DevOps training <b>₹19,999</b> <s>₹25,000</s></span>
+    <span class="left"></span><a href="#training">View offer</a>`;
+  document.querySelector("header").prepend(bar);
+
+  VIEWS.training = VIEWS.training.replace("</section>", `</section>
+  <section><div class="w"><div class="offer">
+    <h2>Christmas &amp; New Year Sale: DevOps Training</h2>
+    <p class="price">₹19,999 <s>₹25,000</s></p>
+    <p>Save ₹5,001. Offer ends 3 January 2027, 11:59 pm IST.</p>
+    <p class="left"></p>
+    <a class="btn pri" href="#contact" data-syllabus>Get the syllabus</a>
+  </div></div></section>`);
+
+  function tick(){
+    const ms = SALE_END - Date.now();
+    if (ms <= 0) { location.reload(); return; }
+    const d = Math.floor(ms/864e5), h = Math.floor(ms/36e5)%24,
+          m = Math.floor(ms/6e4)%60, s = Math.floor(ms/1e3)%60;
+    document.querySelectorAll(".left").forEach(el => el.textContent = `Ends in ${d}d ${h}h ${m}m ${s}s`);
+  }
+
+  let wantsSyllabus = false;
+  function fill(){
+    const f = document.querySelector("#contactForm");
+    if (!wantsSyllabus || !f) return;
+    f.elements.service.value = "Technical training";
+    f.elements.company.value ||= "Individual";
+    f.elements.details.value = "Please send me the syllabus for the DevOps training sale offer (₹19,999).";
+    f.scrollIntoView();
+    wantsSyllabus = false;
+  }
+
+  function decorate(){
+    bar.hidden = location.hash === "#training"; // the full offer is on that page
+    const tab = document.createElement("a");
+    tab.href = "#contact";
+    tab.dataset.syllabus = "";
+    tab.textContent = "Syllabus";
+    document.querySelector("nav").append(tab);
+    fill();
+    tick();
+  }
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest("[data-syllabus]")) return;
+    wantsSyllabus = true;
+    if (location.hash === "#contact") fill();
+  });
+  addEventListener("hashchange", decorate); // runs after your render()
 
   render();
-
-  main.focus({preventScroll:true});
-
-});
-
-
-// ==================================================
-// CONTACT FORM SUBMISSION
-// ==================================================
-
-main.addEventListener("submit",async e=>{
-
-  if(e.target.id !== "contactForm") return;
-
-  e.preventDefault();
-
-  const form = e.target;
-
-  const fields = [
-    ...form.querySelectorAll(
-      "input:not([name='website']),select,textarea"
-    )
-  ];
-
-  let bad = null;
-
-  fields.forEach(el=>{
-
-    const value = el.value.trim();
-
-    let message = "";
-
-    if(!value){
-
-      message = "This field is required.";
-
-    }else if(
-      el.type === "email" &&
-      !el.validity.valid
-    ){
-
-      message = "Enter a valid email address.";
-
-    }else if(
-      el.name === "details" &&
-      value.length < 20
-    ){
-
-      message = "Please write at least 20 characters.";
-
-    }
-
-    const error = el.parentElement.querySelector(".err");
-
-    if(error) error.textContent = message;
-
-    el.setAttribute("aria-invalid",String(!!message));
-
-    if(message && !bad) bad = el;
-
-  });
-
-
-  const status = form.querySelector("#status");
-
-  const submitBtn = form.querySelector("#submitBtn");
-
-
-  if(bad){
-
-    status.textContent = "";
-
-    bad.focus();
-
-    return;
-
-  }
-
-
-  // Honeypot spam protection
-
-  const honeypot = form.elements.website.value;
-
-  if(honeypot){
-
-    status.textContent = "Submission received.";
-
-    return;
-
-  }
-
-
-  // Collect form data
-
-  const data = new FormData(form);
-
-  const name = data.get("name").trim();
-
-  const email = data.get("email").trim();
-
-  const company = data.get("company").trim();
-
-  const service = data.get("service");
-
-  const details = data.get("details").trim();
-
-
-  const message =
-    "COMPANY: " + company + "\n\n" +
-    "SERVICE REQUIRED: " + service + "\n\n" +
-    "PROJECT DETAILS:\n" + details;
-
-
-  const payload = new URLSearchParams();
-
-  payload.append("name",name);
-
-  payload.append("email",email);
-
-  payload.append("message",message);
-
-  payload.append("website","");
-
-
-  submitBtn.disabled = true;
-
-  submitBtn.textContent = "Sending...";
-
-  status.textContent = "Submitting your enquiry...";
-
-
-  try{
-
-    await fetch(SCRIPT_URL,{
-
-      method:"POST",
-
-      mode:"no-cors",
-
-      body:payload
-
-    });
-
-
-    status.textContent =
-      "Your enquiry has been submitted. Thank you for contacting RKWEB!";
-
-    form.reset();
-
-  }catch(error){
-
-    console.error("Contact form error:",error);
-
-    status.textContent =
-      "Unable to submit your enquiry. Please email us directly at " + EMAIL;
-
-  }finally{
-
-    submitBtn.disabled = false;
-
-    submitBtn.textContent = "Send Enquiry";
-
-  }
-
-});
-
-
-// ==================================================
-// INITIALIZE WEBSITE
-// ==================================================
-
-render();
-
+  decorate();
+  setInterval(tick, 1000);
+})();
 </script>
-
+<dialog id="enrol" aria-labelledby="et">
+<div style="display:flex;justify-content:space-between;gap:12px"><h2 id="et">Enrolment request</h2><button class="btn" data-close aria-label="Close">✕</button></div>
+<form id="ef">
+<label>Full name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="\+?[0-9 \(\)\-]{8,20}" title="8 to 20 digits, with country code if outside India" required></label>
+<label>Course<select name="course"></select></label>
+<label>Learning model<select name="model"></select></label>
+<label>Preferred starting date<input name="start" type="date"></label>
+<label class="full">Experience level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+<label class="full">Additional questions (optional)<textarea name="questions" rows="3" maxlength="2000"></textarea></label>
+<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<p class="full">We use these details only to contact you about training.</p>
+<div class="full"><button class="btn pri">Submit Enrolment Request</button><p id="es" role="alert"></p></div>
+</form>
+<div id="ok" role="status" tabindex="-1" hidden><p><b>Thank you for your interest in RKWEB!</b></p><p>Your enrolment request has been received.</p><p>Our instructor will personally contact you to discuss course availability, batch scheduling, training details and the next steps.</p><p>Please note that group batches are scheduled based on minimum enrolment requirements.</p><p>We look forward to learning with you!</p></div>
+</dialog>
+<script>
+(()=>{
+const ENROL_URL="https://script.google.com/macros/s/AKfycbykmPIZ6UlfAHhD6xvo7NsQ3rwbaXQ3uNrQBTIAqpMioIprMZsbXi7lv7wa9p6nK70r/exec";
+const dlg=document.querySelector("#enrol"),f=dlg.querySelector("#ef"),ok=dlg.querySelector("#ok"),msg=dlg.querySelector("#es"),send=f.querySelector(".pri"),el=f.elements;
+el.course.innerHTML=TRAININGS.map(t=>`<option>${t[0]}</option>`).join("");
+el.model.innerHTML=MODELS.map(m=>`<option>${m[0]}</option>`).join("");
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-close]"))return dlg.close();
+  const b=e.target.closest("[data-enrol]");if(!b)return;
+  el.model.value=b.dataset.enrol;el.course.value=b.dataset.course||"DevOps";
+  el.start.min=new Date().toLocaleDateString("en-CA");
+  f.hidden=false;ok.hidden=true;msg.textContent="";dlg.showModal();
+});
+addEventListener("hashchange",()=>dlg.close());
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(send.disabled)return;
+  if(!el.name.value.trim()){msg.textContent="Please enter your full name.";el.name.focus();return}
+  send.disabled=true;send.textContent="Submitting...";msg.textContent="";
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),20000);
+  try{
+    const res=await fetch(ENROL_URL,{method:"POST",body:new URLSearchParams(new FormData(f)),signal:stop.signal});
+    if(!(await res.json()).ok)throw new Error("rejected");
+    f.reset();f.hidden=true;ok.hidden=false;ok.focus();
+  }catch(err){
+    msg.textContent="We could not confirm your request. Please try again or email "+EMAIL+".";
+  }finally{
+    clearTimeout(timer);send.disabled=false;send.textContent="Submit Enrolment Request";
+  }
+});
+})();
+</script>
 </body>
 </html>
